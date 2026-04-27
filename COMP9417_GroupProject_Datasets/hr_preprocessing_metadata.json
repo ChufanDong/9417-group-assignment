@@ -1,0 +1,54 @@
+{
+  "dataset": "HR Employee Attrition",
+  "target": "Attrition",
+  "drop_columns": [
+    "EmployeeNumber",
+    "EmployeeCount",
+    "Over18",
+    "StandardHours"
+  ],
+  "categorical_columns": [
+    "BusinessTravel",
+    "Department",
+    "EducationField",
+    "Gender",
+    "JobRole",
+    "MaritalStatus",
+    "OverTime"
+  ],
+  "numeric_columns": [
+    "Age",
+    "DailyRate",
+    "DistanceFromHome",
+    "Education",
+    "EnvironmentSatisfaction",
+    "HourlyRate",
+    "JobInvolvement",
+    "JobLevel",
+    "JobSatisfaction",
+    "MonthlyIncome",
+    "MonthlyRate",
+    "NumCompaniesWorked",
+    "PercentSalaryHike",
+    "PerformanceRating",
+    "RelationshipSatisfaction",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "WorkLifeBalance",
+    "YearsAtCompany",
+    "YearsInCurrentRole",
+    "YearsSinceLastPromotion",
+    "YearsWithCurrManager"
+  ],
+  "recommended_preprocessing": {
+    "categorical": "SimpleImputer(strategy='most_frequent') + OneHotEncoder(handle_unknown='ignore')",
+    "numeric": "SimpleImputer(strategy='median') + StandardScaler()"
+  },
+  "notes": [
+    "Attrition is the binary classification target",
+    "EmployeeNumber is an identifier and should be dropped",
+    "EmployeeCount, Over18, and StandardHours are constant or near-constant administrative columns and should be dropped",
+    "Encode target later as Yes->1, No->0 in the modeling pipeline"
+  ]
+}
