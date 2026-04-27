@@ -1,0 +1,32 @@
+{
+  "dataset": "Customer Churn / Churn Modelling",
+  "target": "Exited",
+  "drop_columns": [
+    "RowNumber",
+    "CustomerId",
+    "Surname"
+  ],
+  "categorical_columns": [
+    "Geography",
+    "Gender"
+  ],
+  "numeric_columns": [
+    "CreditScore",
+    "Age",
+    "Tenure",
+    "Balance",
+    "NumOfProducts",
+    "HasCrCard",
+    "IsActiveMember",
+    "EstimatedSalary"
+  ],
+  "recommended_preprocessing": {
+    "categorical": "SimpleImputer(strategy='most_frequent') + OneHotEncoder(handle_unknown='ignore')",
+    "numeric": "SimpleImputer(strategy='median') + StandardScaler()"
+  },
+  "notes": [
+    "Exited is the binary classification target",
+    "RowNumber and CustomerId are identifiers and should not be used as features",
+    "Surname is a high-cardinality text-like feature and is dropped"
+  ]
+}

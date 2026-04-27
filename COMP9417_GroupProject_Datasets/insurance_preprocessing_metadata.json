@@ -1,0 +1,72 @@
+{
+  "dataset": "Medical Insurance",
+  "target": "annual_medical_cost",
+  "drop_columns": [
+    "person_id",
+    "annual_premium",
+    "monthly_premium",
+    "claims_count",
+    "avg_claim_amount",
+    "total_claims_paid",
+    "is_high_risk",
+    "had_major_procedure"
+  ],
+  "categorical_columns": [
+    "sex",
+    "region",
+    "urban_rural",
+    "education",
+    "marital_status",
+    "employment_status",
+    "smoker",
+    "alcohol_freq",
+    "plan_type",
+    "network_tier"
+  ],
+  "numeric_columns": [
+    "age",
+    "income",
+    "household_size",
+    "dependents",
+    "bmi",
+    "visits_last_year",
+    "hospitalizations_last_3yrs",
+    "days_hospitalized_last_3yrs",
+    "medication_count",
+    "systolic_bp",
+    "diastolic_bp",
+    "ldl",
+    "hba1c",
+    "deductible",
+    "copay",
+    "policy_term_years",
+    "policy_changes_last_2yrs",
+    "provider_quality",
+    "risk_score",
+    "chronic_count",
+    "hypertension",
+    "diabetes",
+    "asthma",
+    "copd",
+    "cardiovascular_disease",
+    "cancer_history",
+    "kidney_disease",
+    "liver_disease",
+    "arthritis",
+    "mental_health",
+    "proc_imaging_count",
+    "proc_surgery_count",
+    "proc_physio_count",
+    "proc_consult_count",
+    "proc_lab_count"
+  ],
+  "recommended_preprocessing": {
+    "categorical": "SimpleImputer(strategy='most_frequent') + OneHotEncoder(handle_unknown='ignore')",
+    "numeric": "SimpleImputer(strategy='median') + StandardScaler()"
+  },
+  "notes": [
+    "Dropped high leakage or identifier-like columns before modeling",
+    "Keep annual_medical_cost as the regression target and do not include it in features",
+    "Split into train/validation/test before fitting imputers or scalers"
+  ]
+}

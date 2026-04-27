@@ -1,0 +1,105 @@
+COMP9417 Group Project
+Preprocessing handoff summary
+
+This folder contains the cleaned and preprocessed outputs for five datasets used in the project.
+
+Datasets included
+1. house_prices
+2. bank_marketing
+3. medical_insurance
+4. customer_churn
+5. hr_attrition
+
+General notes
+- All preprocessing was completed in reproducible notebooks.
+- No manual editing was performed in Excel.
+- Train, validation, and test splits were created before fitting imputers or scalers.
+- Categorical features were imputed and one-hot encoded.
+- Numerical features were imputed and standardised.
+- Processed outputs are stored in the outputs folder.
+- Raw cleaned files are stored in each dataset folder.
+
+How to use the processed files
+For each dataset, use:
+- X_train_processed.csv
+- X_val_processed.csv
+- X_test_processed.csv
+- y_train.csv
+- y_val.csv
+- y_test.csv
+
+Do not train models on:
+- X_train_raw.csv
+- X_val_raw.csv
+- X_test_raw.csv
+
+These raw files are provided only for reference.
+
+Dataset details
+
+house_prices
+- Task: regression
+- Target: SalePrice
+- Main cleaned input file: house_prices/house_train_cleaned.csv
+- Processed files: outputs/house_prices/
+- Notes:
+  - Id was removed
+  - MSSubClass is treated as categorical
+  - This dataset contains missing values and mixed feature types
+
+bank_marketing
+- Task: classification
+- Target: y
+- Main cleaned input file: bank_marketing/bank_train_cleaned.csv
+- Processed files: outputs/bank_marketing/
+- Notes:
+  - duration was removed due to leakage risk
+  - Target labels should be used from y_train.csv, y_val.csv, y_test.csv
+  - This dataset has no missing values in the cleaned version
+
+medical_insurance
+- Task: regression
+- Target: annual_medical_cost
+- Main cleaned input file: medical_insurance/insurance_train_cleaned.csv
+- Processed files: outputs/medical_insurance/
+- Notes:
+  - Leakage-related columns were removed before preprocessing
+  - This dataset includes both numerical and categorical variables
+  - Missing values were handled in the preprocessing pipeline
+
+customer_churn
+- Task: classification
+- Target: Exited
+- Main cleaned input file: customer_churn/churn_train_cleaned.csv
+- Processed files: outputs/customer_churn/
+- Notes:
+  - RowNumber, CustomerId, and Surname were removed
+  - Target labels should be used from y_train.csv, y_val.csv, y_test.csv
+
+hr_attrition
+- Task: classification
+- Target: Attrition
+- Main cleaned input file: hr_attrition/hr_train_cleaned.csv
+- Processed files: outputs/hr_attrition/
+- Notes:
+  - EmployeeNumber, EmployeeCount, Over18, and StandardHours were removed
+  - Target labels should be used from y_train.csv, y_val.csv, y_test.csv
+
+Files included in each outputs subfolder
+- X_train_processed.csv
+- X_val_processed.csv
+- X_test_processed.csv
+- y_train.csv
+- y_val.csv
+- y_test.csv
+- X_train_raw.csv
+- X_val_raw.csv
+- X_test_raw.csv
+- preprocessor.pkl
+- preprocessing_metadata.json
+- preprocessing_summary.csv
+
+Final reminder for model training
+- Use only the processed X files together with the corresponding y files.
+- Do not fit a new scaler or encoder on the full dataset.
+- Do not mix raw files with processed files during model training.

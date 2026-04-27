@@ -1,0 +1,47 @@
+{
+  "dataset": "Bank Marketing",
+  "target": "y",
+  "drop_columns": [
+    "duration"
+  ],
+  "categorical_columns": [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "poutcome"
+  ],
+  "numeric_columns": [
+    "age",
+    "balance",
+    "day",
+    "campaign",
+    "pdays",
+    "previous"
+  ],
+  "recommended_preprocessing": {
+    "categorical": "OneHotEncoder(handle_unknown='ignore')",
+    "numeric": "StandardScaler()",
+    "missing_values": "No missing attribute values are documented for bank-full.csv"
+  },
+  "target_encoding": {
+    "recommended": {
+      "no": 0,
+      "yes": 1
+    },
+    "note": "Keep y as the classification target and encode after splitting if needed."
+  },
+  "notes": [
+    "duration is dropped because it introduces leakage risk for realistic prediction.",
+    "Split into train/validation/test before fitting any encoder or scaler.",
+    "bank-full.csv uses ';' as the separator in the raw file."
+  ],
+  "shape_after_drop": {
+    "rows": 45211,
+    "columns": 16
+  }
+}
